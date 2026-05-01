@@ -29,6 +29,7 @@ scale = StandardScaler()
 model = LinearRegression()
 model.fit(X_train, y_train)
 
+st.title("Predict Score form Hour of Study")
 
 with st.form("Input Hour of Study",
             enter_to_submit= False
@@ -54,5 +55,12 @@ with st.form("Input Hour of Study",
         
         st.write(f"Score: {score:.2f}")
 
+
+fig = px.scatter(
+    df,
+    x= "Hours",
+    y= "Scores"
+)
+st.plotly_chart(fig)
 
 
